@@ -12,9 +12,11 @@ public class Main {
         Scanner scanner = new Scanner(System.in);
 
         //
+        int count = 0;
         boolean rn = false;
         while (!rn) {
             int number = scanner.nextInt();
+            count++;
             if (number > fromZeroToTen) {
                 System.out.println("Your number is too big");
             } else if (number < fromZeroToTen) {
@@ -26,5 +28,6 @@ public class Main {
 
         //
         System.out.println("Congratulations! You win!");
+        System.out.println("It took you " + count + " attempts.");
     }
 }
