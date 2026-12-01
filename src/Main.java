@@ -1,16 +1,13 @@
 import java.util.InputMismatchException;
-import java.util.Random;
 import java.util.Scanner;
 
 public class Main {
     public static void main(String[] args) {
-
-        //створюю рандомне число від 0 до 10 включно
-        Random random = new Random();
-        int fromZeroToTen = random.nextInt(0, 11);
-
+        SelectDifficulty.message(args);
         //сканнер, щоб приймати числа від користувача
         Scanner scanner = new Scanner(System.in);
+        int randomNum = SelectDifficulty.difficult(scanner.nextInt());
+
 
         //
         int count = 0;
@@ -20,9 +17,9 @@ public class Main {
             try {
                 int number = scanner.nextInt();
                 count++;
-                if (number > fromZeroToTen) {
+                if (number > randomNum) {
                     System.out.println("Your number is too big");
-                } else if (number < fromZeroToTen) {
+                } else if (number < randomNum) {
                     System.out.println("Your number is too small");
                 } else {
                     rn = true;
