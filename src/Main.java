@@ -6,8 +6,15 @@ public class Main {
         SelectDifficulty.message(args);
         //сканнер, щоб приймати числа від користувача
         Scanner scanner = new Scanner(System.in);
-        int randomNum = SelectDifficulty.difficult(scanner.nextInt());
-
+        int randomNum = -1;
+        while(randomNum == -1) {
+            try {
+                randomNum = SelectDifficulty.difficult(scanner.nextInt());
+            } catch (InputMismatchException e) {
+                System.out.println("Введіть ціле число!");
+                scanner.nextLine();
+            }
+        }
 
         //
         int count = 0;
@@ -28,7 +35,6 @@ public class Main {
                 System.out.println("Введіть ціле число!");
                 scanner.next();
             }
-
 
 
         }
