@@ -1,8 +1,8 @@
-import java.util.InputMismatchException;
 import java.util.Random;
+import java.util.Scanner;
 
 public class SelectDifficulty {
-    public static void message(String[] args) {
+    public static void message(Scanner scanner) {
         System.out.println("Оберіть складність від 1 до 3");
         System.out.println("1 -- випадкове число від 0 до 10;");
         System.out.println("2 -- випадкове число від 0 до 50;");

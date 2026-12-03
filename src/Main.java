@@ -3,9 +3,9 @@ import java.util.Scanner;
 
 public class Main {
     public static void main(String[] args) {
-        SelectDifficulty.message(args);
         //сканнер, щоб приймати числа від користувача
         Scanner scanner = new Scanner(System.in);
+        SelectDifficulty.message(scanner);
         int randomNum = -1;
         while(randomNum == -1) {
             try {
