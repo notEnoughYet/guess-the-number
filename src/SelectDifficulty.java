@@ -1,9 +1,8 @@
 import java.util.InputMismatchException;
 import java.util.Random;
-import java.util.Scanner;
 
 public class SelectDifficulty {
-    public static void message(Scanner scanner) {
+    public static void message() {
         System.out.println("Оберіть складність від 1 до 3");
         System.out.println("1 -- випадкове число від 0 до 10;");
         System.out.println("2 -- випадкове число від 0 до 50;");
@@ -45,4 +44,34 @@ public class SelectDifficulty {
 
         return b;
     }
+
+    public static void gameplay(int randomNum) {
+        // Створюємо лічильник кількості спроб
+        int count = 0;
+        boolean flag = false;
+        while (!flag) {
+
+            try {
+                int number = Input.SCANNER.nextInt();
+                count++;
+                if (number > randomNum) {
+                    System.out.println("Your number is too big");
+                } else if (number < randomNum) {
+                    System.out.println("Your number is too small");
+                } else {
+                    flag = true;
+                }
+            } catch (InputMismatchException e) {
+                System.out.println("Введіть ціле число!");
+                Input.SCANNER.next();
+            }
+
+
+        }
+
+        //
+        System.out.println("Congratulations! You win!");
+        System.out.println("It took you " + count + " attempts.");
+    }
 }
+
