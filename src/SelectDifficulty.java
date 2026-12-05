@@ -73,5 +73,22 @@ public class SelectDifficulty {
         System.out.println("Congratulations! You win!");
         System.out.println("It took you " + count + " attempts.");
     }
+
+    public static boolean wantToPlay() {
+        boolean flag;
+        System.out.println("Do you want to play again?");
+        System.out.println("1. YES");
+        System.out.println("2. NO");
+        int num = Input.SCANNER.nextInt();
+        switch (num) {
+            case 1:
+                flag = true;
+                break;
+            default:
+                flag = false;
+                break;
+        }
+        return flag;
+    }
 }
 
